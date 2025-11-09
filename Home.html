@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستكشف معمل الفيزياء | تجارب تفاعلية للمرحلة الثانوية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent1: #e74c3c;
+            --accent2: #f39c12;
+            --accent3: #1abc9c;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --gold: #d4af37;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #333;
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to left, var(--accent2), var(--accent1));
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-left: 10px;
+            color: var(--accent1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-right: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent1);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 50%, #3498db 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 20% 20%, rgba(231, 76, 60, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 60% 40%, rgba(26, 188, 156, 0.15) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 700px;
+            padding-left: 2rem;
+            color: white;
+        }
+
+        .hero-text h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 500px;
+        }
+
+        .floating-elements {
+            position: relative;
+            overflow: hidden;   
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            animation: float 6s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .floating-element:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-element:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 50px;
+            right: 50px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            top: 200px;
+            right: 100px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent3));
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 100px;
+            right: 250px;
+            background: linear-gradient(135deg, var(--accent3), var(--secondary));
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 90px;
+            height: 90px;
+            top: 300px;
+            right: 200px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent1));
+            animation-delay: 1.5s;
+        }
+
+        .floating-element:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 150px;
+            right: 350px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent1));
+            animation-delay: 3s;
+        }
+
+        .floating-element i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .floating-element .element-label {
+            position: absolute;
+            bottom: -30px;
+            font-size: 0.8rem;
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+        }
+
+        .floating-element:hover .element-label {
+            opacity: 1;
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            right: 50%;
+            transform: translateX(50%);
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .hero-scroll-indicator i {
+            margin-top: 10px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent2);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(50%); }
+            40% { transform: translateY(-10px) translateX(50%); }
+            60% { transform: translateY(-5px) translateX(50%); }
+        }
+        .year-selection {
+            margin: 3rem 0;
+        }
+
+        .year-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .year-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .year-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to left, var(--accent1), var(--accent2));
+        }
+
+        .year-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .year-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .year-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .year-card.year-1 i { color: var(--accent1); }
+        .year-card.year-2 i { color: var(--accent2); }
+        .year-card.year-3 i { color: var(--accent3); }
+        .about {
+            background: white;
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .physics-elements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .physics-element {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            width: 150px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .physics-element:hover {
+            transform: translateY(-10px);
+        }
+
+        .physics-element i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to left, var(--secondary), var(--accent3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .features {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.03) 0%, rgba(52, 152, 219, 0.03) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to left, var(--accent1), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .experiments {
+            display: none;
+            background: white;
+            position: relative;
+        }
+
+        .back-btn {
+            align-self: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .experiments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .experiment-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .experiment-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .experiment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .experiment-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .experiment-content {
+            padding: 1.5rem;
+        }
+
+        .experiment-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-content p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .experiment-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        .testimonials {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+        }
+
+        .testimonials-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scrollbar-width: none;
+        }
+
+        .testimonials-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            min-width: 300px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent1), var(--accent2));
+            margin-left: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .contact {
+            background: white;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Raleway', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .how-it-works {
+            background: linear-gradient(135deg, rgba(26, 188, 156, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--accent1), var(--accent2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: -10%;
+            width: 20%;
+            height: 2px;
+            background: var(--accent1);
+            opacity: 0.5;
+        }
+
+        .resources {
+            background: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .resource-icon {
+            height: 150px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .resource-content {
+            padding: 1.5rem;
+        }
+
+        .resource-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .faq {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-toggle {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .stats h2 {
+            color: white;
+        }
+
+        .stats h2::after {
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent1);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent1);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .particles-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.1);
+            animation: float-particle 15s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(-100px);
+            }
+        }
+        .progress-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to left, var(--accent1), var(--accent2));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .floating-action-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent1), var(--accent2));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .floating-action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .formula-visual {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 2rem;
+            font-family: 'Times New Roman', serif;
+            z-index: 1;
+        }
+        .interactive-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        }
+
+
+        .typing-container {
+            display: inline-block;
+        }
+
+        .typing-text {
+            overflow: hidden;
+            border-left: 3px solid white;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: white }
+        }
+
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(-5deg) rotateX(5deg);
+        }
+
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .magnetic-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--accent1), var(--accent2), var(--accent3), var(--secondary));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-left: 0;
+                margin-bottom: 3rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+
+            .hero-visual {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .year-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .year-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .experiments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .floating-element:nth-child(4),
+            .floating-element:nth-child(5) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="particles-container" id="particlesContainer"></div>
+    <div class="floating-action-btn" id="floatingActionBtn">
+        <i class="fas fa-rocket"></i>
+    </div>
+    <nav class="navbar">
+        <div class="navbar-container container">
+            <a href="#" class="logo">
+                <i class="fas fa-atom"></i>
+                معمل الفيزياء
+            </a>
+            <ul class="nav-links">
+                <li><a href="/Home.html">الرئيسية</a></li>
+                <li><a href="#about">حول</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#how-it-works">طريقة العمل</a></li>
+                <li><a href="#resources">المصادر</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        <span class="typing-container">
+                            <span class="typing-text">اكتشف عجائب الفيزياء</span>
+                        </span>
+                    </h1>
+                    <p>اكتشف التجارب والمحاكاة التفاعلية المصممة خصيصًا لطلاب المرحلة الثانوية. أتقن المفاهيم المعقدة من خلال تجارب التعلم العملي.</p>
+                    <div class="hero-buttons">
+                        <a href="#year-selection" class="btn btn-primary magnetic-btn">ابدأ الآن</a>
+                        <a href="#features" class="btn btn-outline magnetic-btn" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">اعرف المزيد</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-elements">
+                        <div class="floating-element">
+                            <i class="fas fa-atom"></i>
+                            <div class="element-label">الفيزياء الذرية</div>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-magnet"></i>
+                            <div class="element-label">الكهرومغناطيسية</div>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="element-label">البصريات</div>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-bolt"></i>
+                            <div class="element-label">الكهرباء</div>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-rocket"></i>
+                            <div class="element-label">الميكانيكا</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" id="scrollIndicator">
+            مرر لأسفل للاستكشاف
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    <section class="year-selection" id="year-selection">
+        <div class="container">
+            <h2>اختر صفك الدراسي</h2>
+            <div class="year-cards">
+                <div class="year-card year-1 card-3d" data-year="1">
+                    <i class="fas fa-atom"></i>
+                    <h3>الصف الأول</h3>
+                    <p>المفاهيم الأساسية والتجارب التمهيدية</p>
+                    <a href="/1st.html" class="btn btn-primary magnetic-btn">التجارب</a>
+                </div>
+                <div class="year-card year-2 card-3d" data-year="2">
+                    <i class="fas fa-magnet"></i>
+                    <h3>الصف الثاني</h3>
+                    <p>المبادئ المتوسطة والأنشطة العملية</p>
+                    <a href="/2nd.html" class="btn btn-primary magnetic-btn">التجارب</a>
+                </div>
+                <div class="year-card year-3 card-3d" data-year="3">
+                    <i class="fas fa-rocket"></i>
+                    <h3>الصف الثالث</h3>
+                    <p>الموضوعات المتقدمة والتجارب المعقدة</p>
+                    <a href="/3rd.html" class="btn btn-primary magnetic-btn">التجارب</a>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about" id="about">
+        <div class="container">
+            <h2>حول <span class="gradient-text">معمل الفيزياء</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>معمل الفيزياء هو منصة مبتكرة مصممة لجعل تعليم الفيزياء جذابًا ومتاحًا لطلاب المرحلة الثانوية. مهمتنا هي تحويل مفاهيم الفيزياء المعقدة إلى تجارب تفاعلية عملية تعزز الفهم العميق.</p>
+                    <p>من خلال تجارب مختارة بعناية تتماشى مع معايير المناهج الدراسية، يمكن للطلاب استكشاف مبادئ الفيزياء في بيئة افتراضية آمنة قبل تطبيقها في المختبرات المادية.</p>
+                    <a href="#features" class="btn btn-outline magnetic-btn">اعرف المزيد</a>
+                </div>
+                <div class="about-visual">
+                    <div class="physics-elements">
+                        <div class="physics-element card-3d">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>البصريات</h4>
+                        </div>
+                        <div class="physics-element card-3d">
+                            <i class="fas fa-bolt"></i>
+                            <h4>الكهرباء</h4>
+                        </div>
+                        <div class="physics-element card-3d">
+                            <i class="fas fa-magnet"></i>
+                            <h4>المغناطيسية</h4>
+                        </div>
+                        <div class="physics-element card-3d">
+                            <i class="fas fa-atom"></i>
+                            <h4>النووية</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features" id="features">
+        <div class="container">
+            <h2>لماذا تختار <span class="gradient-text">معمل الفيزياء</span>؟</h2>
+            <div class="features-grid">
+                <div class="feature-card card-3d">
+                    <i class="fas fa-flask"></i>
+                    <h3>تجارب عملية</h3>
+                    <p>تجارب تفاعلية تجعل مفاهيم الفيزياء حية من خلال التطبيق العملي.</p>
+                </div>
+                <div class="feature-card card-3d">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>متوافق مع المناهج</h3>
+                    <p>جميع التجارب مصممة لتكمل منهج الفيزياء القياسي للمرحلة الثانوية.</p>
+                </div>
+                <div class="feature-card card-3d">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>تصور المفاهيم</h3>
+                    <p>التصورات والرسوم المتحركة الواضحة تساعد في فهم مبادئ الفيزياء المعقدة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>كيف يعمل</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>اختر صفك الدراسي</h3>
+                    <p>اختر صفك الدراسي في المرحلة الثانوية للوصول إلى التجارب المخصصة لمنهجك.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>استكشف التجارب</h3>
+                    <p>تصفح التجارب التفاعلية المصممة لتوضيح مفاهيم الفيزياء الرئيسية.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>تعلم بالممارسة</h3>
+                    <p>تفاعل مع المحاكاة، وجمع البيانات، وحلل النتائج لتعميق فهمك.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>أتقن المفاهيم</h3>
+                    <p>عزز التعلم بأسئلة متابعة وتطبيقات من العالم الحقيقي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="resources" id="resources">
+        <div class="container">
+            <h2>مصادر التعلم</h2>
+            <div class="resources-grid">
+                <div class="resource-card card-3d">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>أدلة الدراسة</h3>
+                        <p>أدلة شاملة تغطي مفاهيم الفيزياء الرئيسية مع تفسيرات مفصلة وأمثلة.</p>
+                        <a href="#" class="btn btn-outline magnetic-btn">استكشف</a>
+                    </div>
+                </div>
+                <div class="resource-card card-3d">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>دروس فيديو</h3>
+                        <p>شروحات فيديو خطوة بخطوة للظواهر الفيزيائية المعقدة وتقنيات حل المشكلات.</p>
+                        <a href="#" class="btn btn-outline magnetic-btn">شاهد</a>
+                    </div>
+                </div>
+                <div class="resource-card card-3d">
+                    <div class="resource-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>مسائل تدريبية</h3>
+                        <p>مسائل صعبة مع ملاحظات فورية لاختبار فهمك لمفاهيم الفيزياء.</p>
+                        <a href="#" class="btn btn-outline magnetic-btn">تدرب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="experiments" id="experiments">
+        <div class="container">
+            <button class="btn btn-outline back-btn magnetic-btn" id="backBtn">
+                <i class="fas fa-arrow-right"></i> العودة لاختيار الصف
+            </button>
+            <h2 id="experiments-title">التجارب</h2>
+            <div class="experiments-grid" id="experimentsGrid">
+
+            </div>
+        </div>
+    </section>
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كيف يمكنني الوصول إلى التجارب؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ما عليك سوى اختيار صفك الدراسي في المرحلة الثانوية من قسم اختيار الصف، ثم تصفح التجارب المتاحة. انقر على أي تجربة لبدء المحاكاة التفاعلية.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل التجارب تتماشى مع منهجي الدراسي؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم! جميع التجارب مصممة بعناية لتتماشى مع مناهج الفيزياء القياسية للمرحلة الثانوية. إنها تغطي المفاهيم الأساسية التي تشكل جزءًا من معظم المعايير التعليمية.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل أحتاج إلى برامج خاصة لاستخدام معمل الفيزياء؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>لا تحتاج إلى أي برامج خاصة. يعمل معمل الفيزياء مباشرة في متصفح الويب الخاص بك. نوصي باستخدام أحدث إصدار من Chrome أو Firefox أو Safari أو Edge للحصول على أفضل تجربة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل يمكنني استخدام معمل الفيزياء على جهازي المحمول؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، معمل الفيزياء يستجيب بالكامل ويعمل على الهواتف الذكية والأجهزة اللوحية. ومع ذلك، قد يكون التفاعل مع بعض التجارب أسهل على شاشة أكبر.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>تواصل معنا</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>معلومات الاتصال</h3>
+                    <p><i class="fas fa-envelope"></i> info@physicslab.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 شارع التعليم، مدينة العلوم</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>أرسل لنا رسالة</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">الاسم</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary magnetic-btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>معمل الفيزياء</h3>
+                    <p>تحويل تعليم الفيزياء من خلال التجارب والمحاكاة التفاعلية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">حول</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how-it-works">طريقة العمل</a></li>
+                        <li><a href="#resources">المصادر</a></li>
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                        <li><a href="#testimonials">آراء المستخدمين</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>التجارب</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">تجارب الصف الأول</a></li>
+                        <li><a href="#">تجارب الصف الثاني</a></li>
+                        <li><a href="#">تجارب الصف الثالث</a></li>
+                        <li><a href="#">المحاكاة المتقدمة</a></li>
+                        <li><a href="#">المختبرات الافتراضية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>النشرة الإخبارية</h3>
+                    <p>اشترك في نشرتنا الإخبارية للحصول على تحديثات حول التجارب والميزات الجديدة.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="عنوان بريدك الإلكتروني" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary magnetic-btn">اشترك</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 مستكشف معمل الفيزياء. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const experimentsData = {
+            1: [
+                {
+                    title: "قوانين نيوتن للحركة",
+                    description: "استكشف كيف تتحرك الأجسام وتتفاعل من خلال القوانين الثلاثة الأساسية لنيوتن.",
+                    duration: "45 دقيقة",
+                    difficulty: "مبتدئ",
+                    icon: "fas fa-running"
+                },
+                {
+                    title: "البندول البسيط",
+                    description: "تحقق من العلاقة بين طول البندول وفترة التذبذب.",
+                    duration: "30 دقيقة",
+                    difficulty: "مبتدئ",
+                    icon: "fas fa-clock"
+                },
+                {
+                    title: "الكثافة والطفو",
+                    description: "اكتشف لماذا تطفو بعض الأجسام بينما تغرق أخرى في سوائل مختلفة.",
+                    duration: "40 دقيقة",
+                    difficulty: "مبتدئ",
+                    icon: "fas fa-water"
+                },
+                {
+                    title: "انعكاس الضوء",
+                    description: "ادرس كيف ينعكس الضوء عن الأسطح المختلفة وقوانين الانعكاس.",
+                    duration: "35 دقيقة",
+                    difficulty: "مبتدئ",
+                    icon: "fas fa-sun"
+                }
+            ],
+            2: [
+                {
+                    title: "الدوائر الكهربائية",
+                    description: "ابنِ دوائر بسيطة وافهم العلاقات بين الجهد والتيار والمقاومة.",
+                    duration: "50 دقيقة",
+                    difficulty: "متوسط",
+                    icon: "fas fa-bolt"
+                },
+                {
+                    title: "خصائص الموجات",
+                    description: "استكشف الطول الموجي والتردد والسعة وكيف تتفاعل الموجات مع بعضها البعض.",
+                    duration: "55 دقيقة",
+                    difficulty: "متوسط",
+                    icon: "fas fa-wave-square"
+                },
+                {
+                    title: "المجالات المغناطيسية",
+                    description: "تصور المجالات المغناطيسية وتحقق من مبادئ الحث الكهرومغناطيسي.",
+                    duration: "60 دقيقة",
+                    difficulty: "متوسط",
+                    icon: "fas fa-magnet"
+                },
+                {
+                    title: "الديناميكا الحرارية",
+                    description: "ادرس آليات انتقال الحرارة والعلاقة بين درجة الحرارة والطاقة.",
+                    duration: "50 دقيقة",
+                    difficulty: "متوسط",
+                    icon: "fas fa-temperature-high"
+                }
+            ],
+            3: [
+                {
+                    title: "الظواهر الكمية",
+                    description: "استكشف ازدواجية الموجة-الجسيم ومفاهيم الكم الأساسية الأخرى.",
+                    duration: "70 دقيقة",
+                    difficulty: "متقدم",
+                    icon: "fas fa-atom"
+                },
+                {
+                    title: "مفاهيم النسبية",
+                    description: "تحقق من تمدد الزمن وانكماش الطول في النسبية الخاصة.",
+                    duration: "65 دقيقة",
+                    difficulty: "متقدم",
+                    icon: "fas fa-clock"
+                },
+                {
+                    title: "الفيزياء النووية",
+                    description: "ادرس الاضمحلال الإشعاعي وعمر النصف والتفاعلات النووية.",
+                    duration: "75 دقيقة",
+                    difficulty: "متقدم",
+                    icon: "fas fa-radiation"
+                },
+                {
+                    title: "الأدوات البصرية",
+                    description: "ابنِ وحلل مبادئ عمل المجاهر والتلسكوبات.",
+                    duration: "60 دقيقة",
+                    difficulty: "متقدم",
+                    icon: "fas fa-microscope"
+                }
+            ]
+        };
+        const heroSection = document.getElementById('home');
+        const yearSelectionSection = document.getElementById('year-selection');
+        const experimentsSection = document.getElementById('experiments');
+        const experimentsTitle = document.getElementById('experiments-title');
+        const experimentsGrid = document.getElementById('experimentsGrid');
+        const backBtn = document.getElementById('backBtn');
+        const yearCards = document.querySelectorAll('.year-card');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navbar = document.querySelector('.navbar');
+        const progressBar = document.getElementById('progressBar');
+        const particlesContainer = document.getElementById('particlesContainer');
+        const faqItems = document.querySelectorAll('.faq-item');
+        const floatingActionBtn = document.getElementById('floatingActionBtn');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const stat1 = document.getElementById('stat1');
+        const stat2 = document.getElementById('stat2');
+        const stat3 = document.getElementById('stat3');
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        const card3dElements = document.querySelectorAll('.card-3d');
+        yearCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const selectedYear = this.getAttribute('data-year');
+                showExperiments(selectedYear);
+            });
+        });
+        backBtn.addEventListener('click', function() {
+            experimentsSection.style.display = 'none';
+            yearSelectionSection.style.display = 'block';
+            window.scrollTo({ top: yearSelectionSection.offsetTop - 80, behavior: 'smooth' });
+        });
+        function showExperiments(year) {
+            experimentsTitle.textContent = `تجارب ${getYearName(year)}`;
+            experimentsGrid.innerHTML = '';
+            experimentsData[year].forEach(experiment => {
+                const experimentCard = document.createElement('div');
+                experimentCard.className = 'experiment-card card-3d';
+                experimentCard.innerHTML = `
+                    <div class="experiment-img">
+                        <i class="${experiment.icon}"></i>
+                    </div>
+                    <div class="experiment-content">
+                        <h3>${experiment.title}</h3>
+                        <p>${experiment.description}</p>
+                        <div class="experiment-meta">
+                            <span><i class="far fa-clock"></i> ${experiment.duration}</span>
+                            <span><i class="fas fa-signal"></i> ${experiment.difficulty}</span>
+                        </div>
+                    </div>
+                `;
+                experimentsGrid.appendChild(experimentCard);
+                setTimeout(() => {
+                    experimentCard.classList.add('visible');
+                }, 100);
+            });
+            yearSelectionSection.style.display = 'none';
+            experimentsSection.style.display = 'block';
+            setTimeout(() => {
+                experimentsSection.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+        function getYearName(year) {
+            const yearNames = {
+                1: "الصف الأول",
+                2: "الصف الثاني",
+                3: "الصف الثالث"
+            };
+            return yearNames[year];
+        }
+        mobileMenu.addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset;
+            const scrollPercent = (scrollTop) / (docHeight - winHeight);
+            const progressPercent = scrollPercent * 100;
+            progressBar.style.width = progressPercent + '%';
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').style.display = 'none';
+                    }
+                }
+            });
+        });
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                item.classList.toggle('active');
+            });
+        });
+
+        function createParticles() {
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = `fadeInUp 0.8s ease-out ${entry.target.dataset.delay || '0s'} forwards`;
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .physics-element, .testimonial-card, .step, .resource-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.dataset.delay = `${index * 0.2}s`;
+            observer.observe(el);
+        });
+
+        floatingActionBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        scrollIndicator.addEventListener('click', function() {
+            window.scrollTo({
+                top: yearSelectionSection.offsetTop,
+                behavior: 'smooth'
+            });
+        });
+
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(stat1, 500);
+                    animateCounter(stat2, 10000);
+                    animateCounter(stat3, 50);
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        heroObserver.observe(heroSection);
+
+        const floatingElements = document.querySelectorAll('.floating-element');
+        floatingElements.forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.classList.add('glow');
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.classList.remove('glow');
+            });
+        });
+
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                this.style.transform = `translate(${(x - rect.width/2) / 10}px, ${(y - rect.height/2) / 10}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        card3dElements.forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateY = (x - centerX) / 10;
+                const rotateX = (centerY - y) / 10;
+                
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        function createPhysicsFormulas() {
+            const formulas = [
+                "F = ma",
+                "E = mc²",
+                "F = G(m₁m₂)/r²",
+                "E = hf",
+                "λ = h/p"
+            ];
+            
+            const heroSection = document.querySelector('.hero');
+            
+            formulas.forEach((formula, index) => {
+                const formulaElement = document.createElement('div');
+                formulaElement.classList.add('formula-visual');
+                formulaElement.textContent = formula;
+                formulaElement.style.left = `${Math.random() * 90}%`;
+                formulaElement.style.top = `${Math.random() * 90}%`;
+                formulaElement.style.opacity = '0.1';
+                formulaElement.style.transform = `rotate(${Math.random() * 360}deg)`;
+                formulaElement.style.fontSize = `${Math.random() * 1 + 1.5}rem`;
+                
+                heroSection.appendChild(formulaElement);
+            });
+        }
+
+        createPhysicsFormulas();
+
+        document.addEventListener('click', function(e) {
+            const particle = document.createElement('div');
+            particle.classList.add('interactive-particle');
+            particle.style.left = `${e.clientX}px`;
+            particle.style.top = `${e.clientY}px`;
+            particle.style.width = '10px';
+            particle.style.height = '10px';
+            particle.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            
+            document.body.appendChild(particle);
+            
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 2 + Math.random() * 3;
+            const vx = Math.cos(angle) * velocity;
+            const vy = Math.sin(angle) * velocity;
+            
+            let x = e.clientX;
+            let y = e.clientY;
+            let opacity = 1;
+            
+            const animate = () => {
+                x += vx;
+                y += vy;
+                opacity -= 0.02;
+                
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.opacity = opacity;
+                
+                if (opacity > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    document.body.removeChild(particle);
+                }
+            };
+            
+            animate();
+        });
+    </script>
+</body>
+</html>
